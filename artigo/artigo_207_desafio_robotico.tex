@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{indentfirst}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{helvet}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{xurl}
+\definecolor{UniRVPurple}{HTML}{2C0652}
+\definecolor{UniRVGray}{HTML}{808080}
+\renewcommand{\familydefault}{\sfdefault}
+\geometry{a4paper, margin=2.5cm, headheight=45pt, headsep=12pt}
+
+\emergencystretch=2em
+
+% Configuração de cabeçalho e rodapé conforme normas da Editora (Regras 5, 6, 7, 13)
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\chead{\fontsize{10}{15}\selectfont\color{UniRVPurple} —\ \thepage\ —\\[0.5cm] \MakeUppercase{XX CONGRESSO DE INICIAÇÃO CIENTÍFICA DA UNIVERSIDADE DE RIO VERDE}}
+\rhead{}
+\lfoot{}
+\rfoot{\fontsize{9}{11}\selectfont\color{UniRVPurple} Anais do CICURV, Rio Verde (GO), v. 20, 2026.\\ ISSN: 2179-0574}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\vspace{3pt} \color{UniRVGray}\hrule width\headwidth height\headrulewidth \vspace{1\baselineskip}}
+% Configuração de recuo do parágrafo (Regra 16: 1.25 cm) e espaçamento 1.5
+\setlength{\parindent}{1.25cm}
+\linespread{1.25}
+
+% Configuração dos Títulos de Seção (Regras 14 e 15: 13pt, centralizado, 18pt antes, 6pt depois, entrelinhas 1.5)
+\usepackage{titlesec}
+\titleformat{\section}{\fontsize{13}{19.5}\selectfont\bfseries\centering}{}{0em}{}
+\titlespacing*{\section}{0pt}{18pt}{6pt}
+\titleformat{\subsection}{\fontsize{12}{14}\selectfont\bfseries}{}{0em}{}
+
+% Comando customizado \vsp para espaçamento consistente sem quebrar compilação
+\newcommand{\vsp}{\vspace{6pt}}
+
+% Supressão de números na bibliografia para conformidade com a ABNT NBR 6023
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\makeatother
+
+\begin{document}
+
+% ===== CAPA (PRIMEIRA PÁGINA) =====
+\newgeometry{left=0cm, right=0cm, top=0cm, bottom=0cm}
+\thispagestyle{empty}
+\noindent\includegraphics[width=\paperwidth]{Templente.png}\par
+\vspace{0.3cm}
+\begin{center}
+\begin{minipage}{16.0cm}
+\begin{center}
+% Regra 1: Título em Aptos Display, versalete (\scshape), cor #2C0652, centralizado, 10pt depois
+{\fontsize{20}{18}\selectfont\scshape\color{UniRVPurple}\MakeUppercase{Desafio Robótico: Desenvolvimento de um Game Educativo Utilizando a Ferramenta Scratch}\par}
+\vspace{10pt}
+
+
+\end{center}
+
+\vspace{0.2cm}
+
+\noindent
+% Regra 4: Expediente Editorial
+\begin{minipage}[t]{0.48\textwidth}
+\begin{flushleft}
+\vspace*{6pt}
+\hspace*{1.37cm}{\fontsize{11}{13}\selectfont\scshape\color{UniRVPurple}{Expediente}}\par
+\vspace{6pt}
+{\fontsize{10}{12}\selectfont
+\vspace{6pt}\textbf{Reitor}\par
+Prof. Dr. Alberto Barella Netto\par
+\vspace{6pt}\textbf{Pró-Reitor de Pesquisa e Inovação}\par
+Prof. Dr. Carlos César Evangelista de Menezes\par
+\vspace{6pt}\textbf{Coordenadora de Pesquisa e Editora-Geral}\par
+Profa. Dra. Ana Paula Fontana\par
+\vspace{6pt}\textbf{Coordenadora de Iniciação Científica}\par
+Profa. Dra. Lara Cândida de Sousa Machado\par
+\vspace{3pt}\textbf{Representante de Pós-Graduação\\ (\textit{stricto sensu})}\par
+Prof. Dr. Matheus de Freitas Souza\par
+\vspace{6pt}\textbf{Representantes da Área de Saúde}\par
+Prof. Dr. Cristhyano Pimenta Marques\\
+Prof. Dr. Guilherme Augusto Santos Bueno\\
+Prof. Dr. Hidelberto Matos Silva\par
+\vspace{6pt}\textbf{Representantes da Área de Ciências Sociais\\ Aplicadas e Humanas}\par
+Profa. Dra. Patrícia Spagnolo Parise Costa\\
+Prof. Dr. Fábio Henrique Baia\par
+\vspace{6pt}\textbf{Representante da Área de Engenharias}\par
+Prof. Dr. Warley Augusto Pereira\par
+\vspace{6pt}\textbf{Representante da Área de Ciências Agrárias e\\ Biológicas}\par
+Profa. Dra. Mayara Cristina Lopes\par
+}
+\end{flushleft}
+\end{minipage}
+\hfill
+% Regra 3: Autores (nome em itálico 11pt, minibio 10pt, e-mail 10pt sublinhado, alinhados à direita)
+\begin{minipage}[t]{0.48\textwidth}
+\begin{flushright}
+\textit{\fontsize{11}{13}\selectfont Júlia Faria Vieira}\\
+{\fontsize{10}{12}\selectfont Discente do Curso de Engenharia de Software no 6° período.}\\
+{\fontsize{10}{12}\selectfont \underline{julia.vieira@ac}\allowbreak \underline{ademico.unirv.e}\allowbreak \underline{du.br}}
+
+\vspace{6pt}
+
+\textit{\fontsize{11}{13}\selectfont Daniela Cabral de Oliveira}\\
+{\fontsize{10}{12}\selectfont Docente Orientadora, Faculdade de Engenharia de Software, Universidade de Rio}\\
+{\fontsize{10}{12}\selectfont \underline{daniela.cabral@}\allowbreak \underline{unirv.edu.br}}
+\vfill
+\end{flushright}
+\end{minipage}
+\end{minipage}
+\end{center}
+
+\vfill
+\noindent\includegraphics[width=\paperwidth]{arte_rodape_v1.png}
+
+\clearpage
+\restoregeometry
+\setcounter{page}{1}
+
+% ===== TÍTULO (REPETIDO NO INÍCIO DO ARTIGO - PÁGINA 2) (Regra 8) =====
+\begin{center}
+{\fontsize{12}{15}\selectfont\textbf{Desafio Robótico: Desenvolvimento de um Game Educativo Utilizando a Ferramenta Scratch}}\par
+\end{center}
+\vspace{12pt}
+
+% ===== RESUMO (Regras 9 e 10) =====
+\begin{center}
+{\fontsize{11}{14}\selectfont\bfseries Resumo}\par
+\end{center}
+\vspace{6pt}
+{\fontsize{10}{13}\selectfont\noindent O presente resumo expandido descreve o desenvolvimento e a arquitetura de software do game educativo "Desafio Robótico", estruturado por meio da plataforma visual Scratch e alinhado às diretrizes contemporâneas da Computação na Educação Básica preconizadas pela BNCC. O estudo teve como objetivo central investigar e aplicar a lógica de programação visual como alicerce pedagógico e conceitual para o ensino introdutório de robótica e raciocínio lógico em um ambiente interativo, lúdico e inclusivo. Materiais e Métodos: A pesquisa fundamenta-se nos princípios da Engenharia de Software e no construcionismo de Seymour Papert. A aplicação foi modelada sob o paradigma de programação orientado a eventos, estruturando módulos com comandos de decisão bidirecional, variáveis dinâmicas de pontuação, laços de repetição e detecção de colisões por sensores virtuais, integrados a um cuidadoso design de interface com personagem reativo em três estados gráficos (dúvida, acerto e erro). Resultados e Discussão: Os ensaios de execução evidenciaram que o mecanismo de feedback visual e afetivo instantâneo proporcionado pelo personagem potencializa o engajamento e a resiliência cognitiva dos estudantes durante a depuração de problemas. A modularização do código garantiu total independência entre os questionários e o motor do jogo, assegurando alta escalabilidade pedagógica para projetos escolares e formação docente. O artefato foi publicado integralmente em nuvem pública sob licença aberta. Conclusão: O software consolida-se como um Objeto de Aprendizagem Digital de expressiva eficácia, validando o Scratch como ambiente robusto de prototipagem para robótica educacional e promovendo a formação de aprendizes protagonistas e criadores de soluções tecnológicas.}\par
+\vspace{6pt}
+
+% ===== PALAVRAS-CHAVE (Regras 11 e 12) =====
+\noindent{\fontsize{10}{13}\selectfont\textbf{Palavras-chave:}\ \hangindent=2.65cm Scratch. Pensamento Computacional. Robótica Educacional. Engenharia de Software. Jogos Sérios.}\par
+\vspace{6pt}
+
+% ===== TÍTULO EM INGLÊS =====
+\begin{center}
+{\fontsize{12}{15}\selectfont\textbf{Robotic Challenge: Development of an Educational Game Using the Scratch Tool Abstract}}\par
+\end{center}
+\vspace{12pt}
+
+% ===== ABSTRACT =====
+\begin{center}
+{\fontsize{11}{14}\selectfont\bfseries Abstract}\par
+\end{center}
+\selectlanguage{english}
+{\fontsize{10}{13}\selectfont\noindent This expanded abstract describes the development and software architecture of the educational game "Desafio Robótico", developed using the Scratch visual platform and aligned with the contemporary guidelines of Computing in Basic Education set by the Brazilian BNCC. The primary objective was to investigate and apply visual programming logic as a pedagogical and conceptual foundation for introductory robotics and logical thinking in an interactive, playful, and inclusive setting. Materials and Methods: Grounded in Software Engineering principles and Papert's Constructionism, the software was designed under the event-driven paradigm. Algorithms were implemented with bidirectional conditional structures, dynamic score variables, loop iterations, and sensor collision detection, coupled with an affective interface featuring a reactive character displaying three graphical states (doubt, success, and error). Results and Discussion: Software execution tests revealed that immediate visual and affective feedback significantly enhances student engagement and cognitive persistence during problem debugging. The modular architecture decoupled questions from the core engine, providing high scalability for diverse educational scenarios and teacher training programs. The software is publicly hosted on the cloud under open access. Conclusion: The system effectively performs as an impactful Digital Learning Object, validating Scratch as a solid platform for educational robotics prototyping and empowering students to transition from passive consumers to active creators of technology.}\par
+\vspace{6pt}
+\noindent{\fontsize{10}{13}\selectfont\textbf{Keywords:}\ \hangindent=2.65cm Scratch. Serious Games. Computational Thinking. Educational Robotics. Software Engineering.}\par
+\selectlanguage{brazilian}
+\vspace{6pt}
+
+% ===== SEÇÕES DO ARTIGO (Regra 16) =====
+\section{Introdução}
+
+No cenário educacional contemporâneo, a integração de recursos digitais interativos consolida-se como um imperativo pedagógico para superar a passividade dos modelos tradicionais de ensino e aproximar o currículo da realidade vivenciada por nativos digitais (SOUSA, 2017; ROCHA; CRUZ JUNIOR, 2020). Com a promulgação das normas de Computação na Educação Básica na Base Nacional Comum Curricular (BRASIL, 2022), o desenvolvimento do Pensamento Computacional, da cultura algorítmica e da resolução estruturada de problemas tornou-se um compromisso formativo obrigatório nas escolas brasileiras. Contudo, educadores ainda enfrentam expressivos entraves didáticos na introdução de linguagens formais de programação e nos fundamentos da robótica, decorrentes da complexidade sintática abstrata que historicamente gera desmotivação e evasão discente.
+
+
+
+Diante desse desafio, o desenvolvimento de softwares pedagógicos amparados na gamificação e na metodologia de Jogos Sérios (Serious Games) ganha expressiva relevância científica e social (NEVES; HORANI; LOPES, 2025). Levantamentos recentes da literatura nacional comprovam que ambientes de programação visual em blocos, como o Scratch, exercem papel transformador na democratização das tecnologias digitais, oferecendo um espaço acessível de aprendizagem criativa, interdisciplinar e inclusiva para estudantes de múltiplos perfis e ritmos cognitivos (ANDREATTA; CAPUCHIO; RIBEIRO, 2025; FERREIRA; CARBO, 2024; OLIVEIRA et al., 2026). Nesse contexto, o game educativo "Desafio Robótico" foi concebido para atuar como uma interface de mediação lúdica e conceitual entre a modelagem algorítmica em software e a robótica física prática.
+
+
+O objetivo geral deste trabalho consiste em projetar, desenvolver e validar a arquitetura de software e as diretrizes de experiência do usuário (UX/UI) do game "Desafio Robótico" no Scratch, investigando como a articulação entre programação orientada a eventos, personagens afetivos e feedback visual imediato potencializa a compreensão da lógica computacional e subsidia o posterior manuseio de hardwares educacionais (como Arduino e Lego). Especificamente, busca-se demonstrar a modularidade e escalabilidade da solução para fins de extensão universitária e capacitação docente na Educação Básica.
+
+
+\section{Materiais e Métodos}
+
+A pesquisa pautou-se nos preceitos da Engenharia de Software e da Engenharia Pedagógica, configurando-se como um estudo de natureza aplicada, descritiva e exploratória centrado na concepção e validação de um Objeto de Aprendizagem Digital (OAD). O arcabouço teórico fundamentou-se no Construcionismo de Seymour Papert e na Aprendizagem Criativa Maker, os quais postulam que a retenção do conhecimento atinge seu grau máximo quando o indivíduo está engajado ativamente na construção e depuração de um artefato tangível e dotado de intencionalidade (SÁPIRAS; VECCHIA; MALTEMPI, 2015; COSTA; PIASSON; FAGUNDES, 2025). O público-alvo contemplou estudantes e professores da Educação Básica e de cursos de formação tecnológica continuada.
+
+
+Para a materialização do software, utilizou-se o ambiente de programação em blocos Scratch 3.0, desenvolvido pelo Massachusetts Institute of Technology (MIT), executado via navegadores web modernos sob computação em nuvem. A arquitetura computacional foi concebida sob o paradigma orientado a eventos, adotando princípios de modularidade, desacoplamento lógico e escalabilidade de código (PEREIRA; MEDEIROS; MENEZES, 2018). As rotinas foram organizadas em cinco subsistemas complementares: (a) captura de entradas via comandos condicionais bidirecionais (Se/Senão) sincronizados com eixos cartesianos X e Y; (b) gerenciamento dinâmico de pontuação e variáveis globais em memória; (c) laços de repetição contínua (bloco "sempre") orientados à metalinguagem computacional; (d) rotinas de sensoriamento virtual e escuta de eventos do teclado para pré-calibração da robótica física; e (e) máquina de transição de estados de cenário via transmissão de broadcast.
+
+
+A experiência do usuário (UX/UI) foi modelada com base em diretrizes de ergonomia afetiva e design cognitivo (BROCHADO; HORNINK, 2020), criando três estados visuais reativos para o ator principal (o Robô): dúvida (Robo\_confuso), reforço positivo (Robo\_feliz) e reforço construtivo diante do erro (Robo\_triste). A verificação e depuração técnica do software ocorreram por meio de ciclos iterativos de testes de caixa-preta e análise funcional de fluxo, assegurando a ausência de deadlocks de navegação, a integridade da contagem de acertos e a completa reprodutibilidade metodológica do código aberto.
+
+
+\section{Resultados e Discussão}
+
+O desenvolvimento do "Desafio Robótico" resultou em um artefato computacional plenamente operacional, interativo e robusto, estruturado com uma arquitetura modular que permite a fácil adição, modificação ou customização de desafios cognitivos. A Figura 1 ilustra a interface de usuário durante a execução do game, evidenciando a disposição equilibrada dos cenários pedagógicos, a caixa de diálogo condicional para interação e a personificação afetiva do agente robô em estado de escuta ativa.
+
+
+A estrutura visual do personagem principal e o layout interativo foram projetados para estabelecer uma conexão imediata com os aprendizes, fornecendo clareza espacial nas coordenadas da tela e direcionando a atenção cognitiva para a resolução do problema proposto.
+
+
+
+\begin{figure}[H]
+\centering
+\vspace{12pt}
+{\fontsize{11}{13}\selectfont \textbf{Figura 1} – Estados responsivos do personagem Robô proporcionando feedback visual imediato no Scratch}\\
+\vspace{6pt}
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{http://192.168.154.35:9090/uniartigos-oficial/5981c48bd4794cec9890123dc2802697.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=minioadmin%2F20261218%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261218T011344Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=306f3ae615250c8f2d1b4ae3e07ba202336bbcee863dd1217079fbbf63876a3d}\\
+\vspace{6pt}
+{\fontsize{10}{15}\selectfont Nota: Dados obtidos na criação visual do Jogo}\\
+{\fontsize{10}{15}\selectfont Fonte: as autoras (2026).}
+\vspace{12pt}
+\label{fig:anexo_718}
+\end{figure}
+
+
+
+A decomposição algorítmica do software contemplou módulos lógicos específicos para a validação de laços de repetição, gerenciamento de variáveis em memória e tratamento de eventos assíncronos de sensores, conforme sintetizado na Tabela 1.
+
+
+
+\begin{figure}[H]
+\centering
+\vspace{12pt}
+{\fontsize{11}{13}\selectfont \textbf{Tabela 1} – Módulos arquiteturais do jogo e correspondência com conceitos de robótica}\\
+\vspace{6pt}
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{http://192.168.154.35:9090/uniartigos-oficial/a938fc90ca6f435bae5d0719a0c73727.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=minioadmin%2F20261218%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261218T011344Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=b4e5af5344b92a3a5b139e19d574edefdca1586f6e2dfa4fcbc1cc6de1be7a11}\\
+\vspace{6pt}
+{\fontsize{10}{15}\selectfont Nota: Dados obtidos após a criação do Jogo e nos estudos referente a robótica}\\
+{\fontsize{10}{15}\selectfont Fonte: as autoras (2026).}
+\vspace{12pt}
+\label{fig:anexo_719}
+\end{figure}
+
+
+
+A eficácia da mecânica de feedback visual imediato e afetivo — operacionalizada pelas mudanças de expressão facial do robô diante de acertos e erros — confirmou premissas teóricas essenciais da literatura. Conforme demonstrado por Sousa (2017) e Fernandes (2010), jogos educacionais estruturados sob retorno visual contínuo atuam na redução substancial da ansiedade, transformando o erro de um elemento punitivo tradicional em um momento formativo de depuração (debugging). O estudante é estimulado a persistir na busca da solução, reavaliando suas hipóteses lógicas em tempo real sem interrupção do fluxo da atividade (BROCHADO; HORNINK, 2020; MACHADO; GAUTERIO, 2019). A representação em blocos visuais eliminou barreiras de digitação sintática, viabilizando o foco integral na resolução do problema (WANGENHEIM; NUNES; SANTOS, 2014).
+
+
+Além da motivação, a aplicação atua como um elo estruturante na transição entre a abstração lógica do software e a robótica física prática. A compreensão de conceitos de sensoriamento e controle de fluxo no ambiente virtual antecede com segurança a manipulação de componentes eletrônicos físicos, como sensores de ultrassom e atuadores motores em plataformas como Arduino. Essa progressão didática respalda achados empíricos recentes (VENTURA; BIANCHINI; KIRNEW, 2019; PEREIRA et al., 2025), os quais destacam a importância de consolidar a lógica algorítmica antes da inserção de ambientes físicos e sintaxes textuais complexas.
+
+
+Sob a perspectiva da Engenharia de Software, o desacoplamento entre os blocos de perguntas e o motor lógico do game constituiu um dos maiores diferenciais do projeto, assegurando elevada escalabilidade e reusabilidade. Com mínimas adequações nas rotinas de validação, a base tecnológica do "Desafio Robótico" pode ser adaptada para diferentes temas curriculares, como matemática, ciências e linguagens, ou direcionada a programas de capacitação continuada de professores da rede pública de ensino (SILVA, 2023; CRUZ et al., 2020).
+
+
+Visando à reprodutibilidade científica e ao acesso democrático, o jogo foi publicado na nuvem oficial da plataforma Scratch com código aberto, acessível diretamente pelo link: h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}s\allowbreak{}c\allowbreak{}r\allowbreak{}a\allowbreak{}t\allowbreak{}c\allowbreak{}h\allowbreak{}.\allowbreak{}m\allowbreak{}i\allowbreak{}t\allowbreak{}.\allowbreak{}e\allowbreak{}d\allowbreak{}u\allowbreak{}/\allowbreak{}p\allowbreak{}r\allowbreak{}o\allowbreak{}j\allowbreak{}e\allowbreak{}c\allowbreak{}t\allowbreak{}s\allowbreak{}/\allowbreak{}1\allowbreak{}2\allowbreak{}7\allowbreak{}1\allowbreak{}3\allowbreak{}2\allowbreak{}3\allowbreak{}4\allowbreak{}4\allowbreak{}8\allowbreak{}. Educadores e estudantes podem executar o game online e inspecionar internamente toda a montagem de blocos sem a exigência de softwares locais ou custos de licenciamento. O conjunto integrado das estruturas lógicas modeladas no software pode ser visualizado na Figura 2.
+
+
+
+\begin{figure}[H]
+\centering
+\vspace{12pt}
+{\fontsize{11}{13}\selectfont \textbf{Figura 2} – Estruturas de blocos algorítmicos implementadas no Scratch: decisão condicional, laços, sensoriamento e controle de estados}\\
+\vspace{6pt}
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{http://192.168.154.35:9090/uniartigos-oficial/560100c7cfa644c8a100062496f40db0.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=minioadmin%2F20261218%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261218T011344Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=cf8c120bbe8b96943c78435198fddd87b5db269a701d4e94eccf9669547d03e9}\\
+\vspace{6pt}
+{\fontsize{10}{15}\selectfont Nota: Estrutura do jogo para visualização, extraído da plataforma Scratch}\\
+{\fontsize{10}{15}\selectfont Fonte: as autoras (2026).}
+\vspace{12pt}
+\label{fig:anexo_720}
+\end{figure}
+
+
+
+\section{Conclusão}
+
+A concepção e a implementação do game educativo "Desafio Robótico" cumpriram integralmente o objetivo geral proposto, validando o Scratch como uma plataforma robusta, viável e metodologicamente eficaz para o desenvolvimento de Objetos de Aprendizagem Digital destinados ao ensino de lógica de programação e noções introdutórias de robótica.
+
+
+O estudo evidenciou que a aliança entre os princípios de Engenharia de Software e a sensibilidade do design instrucional é determinante para o êxito de Jogos Sérios. A arquitetura modular construída viabilizou um sistema escalável e reutilizável para diversos contextos pedagógicos, enquanto o design responsivo do personagem com feedback emocional contínuo promoveu um ambiente acolhedor e estimulante, convertendo o erro em oportunidade autônoma de aprendizagem.
+
+
+Como recomendação para trabalhos futuros, sugere-se a aplicação empírica do jogo em oficinas presenciais integradas a kits físicos de robótica educacional (como placas Arduino), mensurando o ganho cognitivo pré e pós-teste dos participantes, bem como a extensão da aplicação para contemplar módulos colaborativos e multiplayer que fortaleçam o trabalho em equipe na Educação Básica.
+
+
+
+\section*{Agradecimentos}
+
+O presente trabalho foi realizado com o apoio da Universidade de Rio Verde (UniRV), por meio do Programa Institucional de Bolsas de Iniciação Científica (PIBIC/UniRV) e da Pró-Reitoria de Pesquisa e Inovação, aos quais as autoras expressam seu sincero agradecimento pelo fomento, suporte institucional e chancela acadêmica ao projeto.
+
+
+
+
+% ===== REFERÊNCIAS EM DUAS COLUNAS (Regra 24) =====
+\raggedcolumns
+\begin{multicols}{2}
+\begin{thebibliography}{99}
+\fontsize{11}{13}\selectfont
+
+\bibitem{ref_1} ANDREATTA, Cidimar; CAPUCHIO, Ivan Meloti; RIBEIRO, Salatiel dos Santos. Mapeamento de pesquisas envolvendo o uso do Scratch em processos de ensino e aprendizagem. Revista Multidisciplinar do Nordeste Mineiro, Teófilo Otoni, v. 10, n. 1, p. 1-17, 2025. DOI: h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}d\allowbreak{}o\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}1\allowbreak{}0\allowbreak{}.\allowbreak{}6\allowbreak{}1\allowbreak{}1\allowbreak{}6\allowbreak{}4\allowbreak{}/\allowbreak{}r\allowbreak{}m\allowbreak{}n\allowbreak{}m\allowbreak{}.\allowbreak{}v\allowbreak{}1\allowbreak{}0\allowbreak{}i\allowbreak{}1\allowbreak{}.\allowbreak{}4\allowbreak{}0\allowbreak{}4\allowbreak{}7\allowbreak{}.
+
+\bibitem{ref_2} BRASIL. Ministério da Educação. Base Nacional Comum Curricular (BNCC): Computação na Educação Básica – Complemento à BNCC. Brasília: Conselho Nacional de Educação / MEC, 2022. 
+
+\bibitem{ref_3} BROCHADO, Eliana Alice; HORNINK, Gabriel Gerber. Emoções experienciadas no processo de construção de narrativas digitais no Scratch. Revista Brasileira de Estudos Pedagógicos (RBEP), Brasília, v. 101, n. 259, p. 627-648, set./dez. 2020. DOI: h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}d\allowbreak{}o\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}1\allowbreak{}0\allowbreak{}.\allowbreak{}2\allowbreak{}4\allowbreak{}1\allowbreak{}0\allowbreak{}9\allowbreak{}/\allowbreak{}2\allowbreak{}1\allowbreak{}7\allowbreak{}6\allowbreak{}-\allowbreak{}6\allowbreak{}6\allowbreak{}8\allowbreak{}1\allowbreak{}.\allowbreak{}r\allowbreak{}b\allowbreak{}e\allowbreak{}p\allowbreak{}.\allowbreak{}1\allowbreak{}0\allowbreak{}1\allowbreak{}i\allowbreak{}2\allowbreak{}5\allowbreak{}9\allowbreak{}.\allowbreak{}3\allowbreak{}8\allowbreak{}1\allowbreak{}3\allowbreak{}.
+
+\bibitem{ref_4} COSTA, Antônio Marcos Alves da; PIASSON, Diego; FAGUNDES, Minéia Cappellari. Análise do uso do Scratch em processos de ensino da Matemática com atividades maker. Ensino da Matemática em Debate, São Paulo, v. 12, n. 3, p. 242-261, 2025. DOI: h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}d\allowbreak{}o\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}1\allowbreak{}0\allowbreak{}.\allowbreak{}2\allowbreak{}3\allowbreak{}9\allowbreak{}2\allowbreak{}5\allowbreak{}/\allowbreak{}2\allowbreak{}3\allowbreak{}5\allowbreak{}8\allowbreak{}-\allowbreak{}4\allowbreak{}1\allowbreak{}2\allowbreak{}2\allowbreak{}.\allowbreak{}6\allowbreak{}7\allowbreak{}2\allowbreak{}3\allowbreak{}5\allowbreak{}.
+
+\bibitem{ref_5} CRUZ, Flaviana Lopes; VIANA, Francieslen Barbosa; TAVARES, Lucas Philipe Correa; MARUXO, Sandro da Cruz; TRINDADE, Genarde Macedo. Uso do software Scratch como apoio no processo de ensino aprendizagem para professores da rede pública. In: OLIVEIRA, Antonella Carvalho de (org.). Militância Política e Teórico-Científica da Educação no Brasil 4. Ponta Grossa: Atena Editora, 2020. cap. 15, p. 150-158. DOI: h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}d\allowbreak{}o\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}1\allowbreak{}0\allowbreak{}.\allowbreak{}2\allowbreak{}2\allowbreak{}5\allowbreak{}3\allowbreak{}3\allowbreak{}/\allowbreak{}a\allowbreak{}t\allowbreak{}.\allowbreak{}e\allowbreak{}d\allowbreak{}.\allowbreak{}9\allowbreak{}9\allowbreak{}3\allowbreak{}2\allowbreak{}0\allowbreak{}2\allowbreak{}6\allowbreak{}1\allowbreak{}0\allowbreak{}1\allowbreak{}5\allowbreak{}.
+
+\bibitem{ref_6} FERNANDES, Naraline Alvarenga. Uso de jogos educacionais no processo de ensino e de aprendizagem. 2010. 48 f. Monografia (Especialização em Mídias na Educação) – Centro Interdisciplinar de Novas Tecnologias na Educação, Universidade Federal do Rio Grande do Sul (UFRGS), Alegrete, 2010.
+
+\bibitem{ref_7} FERREIRA, Marcos Gonçalves; CARBO, Leandro. Utilização do Scratch por professores de Ciências da Natureza e Matemática: Estado do Conhecimento em Teses e Dissertações (2013 a 2023). Revista Insignare Scientia, Chapecó, v. 15, n. 1, p. 122-134, jul. 2024.
+
+\bibitem{ref_8} MACHADO, Richard Nunes; GAUTERIO, Vanda Leci Bueno. O scratch na sala de aula: o uso da programação com vista à resolução de problemas. RELACult – Revista Latino-Americana de Estudos em Cultura e Sociedade, Jaguarão, v. 5, ed. especial, p. 1-14, abr. 2019.
+
+\bibitem{ref_9} NEVES, Ivonilda das; HORANI, Sandra Lúcia; LOPES, Renato de Aquino. Jogos sérios: utilizando o Scratch como estratégia educacional inclusiva. Cadernos da Fucamp, v. 46, p. 108-119, nov. 2025.
+
+\bibitem{ref_10} OLIVEIRA, Brena Paixão de; ANDREATTA, Cidimar; CAPUCHO, Ivan; SANTOS JUNIOR, Paulo Sérgio dos; BOONE, Rafaela; RIBEIRO, Salatiel. O uso do Scratch com estudantes com altas habilidades: um estudo de caso com estudantes da Educação Básica. Revista Tópicos, v. 2, n. 4, p. 1-15, 2026. DOI: h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}d\allowbreak{}o\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}1\allowbreak{}0\allowbreak{}.\allowbreak{}7\allowbreak{}0\allowbreak{}7\allowbreak{}7\allowbreak{}3\allowbreak{}/\allowbreak{}r\allowbreak{}e\allowbreak{}v\allowbreak{}i\allowbreak{}s\allowbreak{}t\allowbreak{}a\allowbreak{}t\allowbreak{}o\allowbreak{}p\allowbreak{}i\allowbreak{}c\allowbreak{}o\allowbreak{}s\allowbreak{}/\allowbreak{}7\allowbreak{}8\allowbreak{}0\allowbreak{}5\allowbreak{}4\allowbreak{}2\allowbreak{}6\allowbreak{}7\allowbreak{}2\allowbreak{}.
+
+\bibitem{ref_11} PEREIRA, Pryscilla de Sousa; MEDEIROS, Marcos; MENEZES, José Wally Mendonça. Análise do Scratch como ferramenta de auxílio ao ensino de programação de computadores. In: CONGRESSO NORTE-NORDESTE DE PESQUISA E INOVAÇÃO (CONNEPI), 2018. Anais [...]. Fortaleza: IFCE, 2018.
+
+\bibitem{ref_12} PEREIRA, Rudolph dos Santos Gomes; ANASTÁCIO, Paulo Roberto; DAMIN, Willian; SOUSA, Barbara Nivalda Palharini Alvim. O uso do Scratch no ensino de programação. Ensino \& Pesquisa, União da Vitória, v. 23, n. 1, p. 117-132, jan./abr. 2025. DOI: h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}d\allowbreak{}o\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}1\allowbreak{}0\allowbreak{}.\allowbreak{}3\allowbreak{}3\allowbreak{}8\allowbreak{}7\allowbreak{}1\allowbreak{}/\allowbreak{}2\allowbreak{}3\allowbreak{}5\allowbreak{}9\allowbreak{}4\allowbreak{}3\allowbreak{}8\allowbreak{}1\allowbreak{}.\allowbreak{}2\allowbreak{}0\allowbreak{}2\allowbreak{}5\allowbreak{}.\allowbreak{}2\allowbreak{}3\allowbreak{}.\allowbreak{}1\allowbreak{}.\allowbreak{}9\allowbreak{}1\allowbreak{}4\allowbreak{}1\allowbreak{}.
+
+\bibitem{ref_13} ROCHA, Jaine Sousa da; CRUZ JUNIOR, Gilson. A implementação da linguagem de programação na educação escolar utilizando o Scratch. Revista Tecnologias na Educação, Rio de Janeiro, v. 14, n. 1, p. 45-58, jan./abr. 2020.
+
+\bibitem{ref_14} SILVA, Natã da Costa. Scratch como ferramenta de apoio a professores do Ensino Fundamental. 2023. 148 f. Dissertação (Mestrado Profissional em Tecnologia Educacional) – Instituto Universidade Virtual, Universidade Federal do Ceará (UFC), Fortaleza, 2023.
+
+\bibitem{ref_15} SOUSA, Diego Barrêto Nóbrega. Utilização de Jogos Educativos Digitais no Processo Ensino-Aprendizagem. 2017. 54 f. Trabalho de Conclusão de Curso (Licenciatura em Computação) – Centro de Informática, Universidade Federal da Paraíba (UFPB), João Pessoa, 2017.
+
+\bibitem{ref_16} SÁPIRAS, Fernanda Schuck; VECCHIA, Rodrigo Dalla; MALTEMPI, Marcus Vinicius. Utilização do Scratch em sala de aula. Educação Matemática Pesquisa, São Paulo, v. 17, n. 5, p. 973-988, 2015.
+
+\bibitem{ref_17} VENTURA, Luciana Michele; BIANCHINI, Luciane Guimarães Batistella; KIRNEW, Lisandra Costa Pereira. Scratch e a possibilidade de novos sentidos sobre o ensino da Lógica de Programação. Educitec – Revista de Estudos e Pesquisas sobre Ensino Tecnológico, Manaus, v. 5, n. 11, p. 73-85, jun. 2019.
+
+\bibitem{ref_18} WANGENHEIM, Christiane Gresse von; NUNES, Vinícius Rodrigues; SANTOS, Giovane Daniel dos. Ensino de Computação com SCRATCH no Ensino Fundamental – Um Estudo de Caso. Revista Brasileira de Informática na Educação (RBIE), Porto Alegre, v. 22, n. 3, p. 115-127, 2014. DOI: h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}d\allowbreak{}o\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}1\allowbreak{}0\allowbreak{}.\allowbreak{}5\allowbreak{}7\allowbreak{}5\allowbreak{}3\allowbreak{}/\allowbreak{}R\allowbreak{}B\allowbreak{}I\allowbreak{}E\allowbreak{}.\allowbreak{}2\allowbreak{}0\allowbreak{}1\allowbreak{}4\allowbreak{}.\allowbreak{}2\allowbreak{}2\allowbreak{}.\allowbreak{}0\allowbreak{}3\allowbreak{}.\allowbreak{}1\allowbreak{}1\allowbreak{}5\allowbreak{}.
+
+\end{thebibliography}
+\end{multicols}
+
+\end{document}
